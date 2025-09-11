@@ -165,6 +165,70 @@ airopot supprimer_avion(airopot air){
 }
 
 
+airopot rechercher_avion(airopot air){
+    int id_search,i,found1=0,found=0;
+    char modele[20];
+    int choix;
+    printf("Saisir 1 pour chercher avec ID et 2 pour chercher avec modele: ");
+    scanf("%d",&choix);
+    switch(choix){
+        case 1:
+        printf("enter ID de l'avion doi rechercher: ");
+        scanf("%d",&id_search);
+        for(i=0;i<air.nbr_avion;i++){
+        if(air.flotte[i].id == id_search){
+            found = 1;
+            break;
+        }
+    }
+        if(found == 1){
+        printf("L'avion %d\n",air.flotte[i].id);
+        printf("Le modele de l'avion : %s\n",air.flotte[i].modele);
+        printf("La capacite de l'avion : %d\n",air.flotte[i].capacite);
+        if (air.flotte[i].statut==1){
+            printf("Le statut de l'avion : Disponible \n");
+        }else if(air.flotte[i].statut==2){
+            printf("Le statut de l'avion : En maintenance \n");
+        }else if(air.flotte[i].statut==3){
+            printf("Le statut de l'avion : En vol \n");
+        }
+        printf("La date d'entree de l'avion : %d/%d/%d\n",air.flotte[i].dateEntree.jour,air.flotte[i].dateEntree.mois,air.flotte[i].dateEntree.annee);
+        printf("-----------------\n");
+        }
+        break;
+        case 2:
+        printf("enter le modele de l'avion:");
+        scanf(" %[^\n]",modele);
+        for(i=0;i<air.nbr_avion;i++){
+          if(strcmp(air.flotte[i].modele,modele) == 0){
+            found1 = 1;
+            break;
+          }
+        }if(found1 == 1){
+           printf("L'avion %d\n",air.flotte[i].id);
+        printf("Le modele de l'avion : %s\n",air.flotte[i].modele);
+        printf("La capacite de l'avion : %d\n",air.flotte[i].capacite);
+        if (air.flotte[i].statut==1){
+            printf("Le statut de l'avion : Disponible \n");
+        }else if(air.flotte[i].statut==2){
+            printf("Le statut de l'avion : En maintenance \n");
+        }else if(air.flotte[i].statut==3){
+            printf("Le statut de l'avion : En vol \n");
+        }
+        printf("La date d'entree de l'avion : %d/%d/%d\n",air.flotte[i].dateEntree.jour,air.flotte[i].dateEntree.mois,air.flotte[i].dateEntree.annee);
+        printf("-----------------\n");
+        break;
+        
+    }
+    if(found == 0 && found1 == 0){
+        printf("L'avion n'existe pas \n");
+    }
+    }
+
+    
+    return air;
+}
+
 int main(){
     airopot air;
 
@@ -213,6 +277,9 @@ int main(){
             break;
             case 4 :
             afficher_avion(air);
+            break;
+            case 5 :
+            air = rechercher_avion(air);
             break;
             default :
                 printf("choix invalide \n");
