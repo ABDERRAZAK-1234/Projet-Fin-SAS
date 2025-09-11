@@ -112,6 +112,7 @@ airopot modifier_avion(airopot air){
     scanf("%d",&id_search);
     for(int i=0;i<air.nbr_avion;i++){
         if(air.flotte[i].id==id_search){
+            do{
             printf("1. Modifier le modele \n");
             printf("2. Modifier la capacite \n");
             printf("3. Modifier le statut \n");
@@ -132,19 +133,21 @@ airopot modifier_avion(airopot air){
                     printf("Saisir le nouveau statut (1.disponible, 2.en maintenance, 3.en vol) : ");
                     scanf("%d", &air.flotte[i].statut);
                     break;
+                case 0 :
+                 break;
                 default :
                     printf("choix invalide \n");
             }
-
-            }else{
-                break;
-
         }
-     }
+        }while (choix != 0);
+    
+        
+            }else
+                break;
     }
     return air;
 
-}
+}   
 
 
 airopot supprimer_avion(airopot air){
@@ -286,14 +289,15 @@ int main(){
         break;
     }
     do{
-        printf("\t-----------Menu-----------\n");
+        printf("\t======================================================\n");
         printf("\t1. Ajouter un Avions ou plusieurs \n");
         printf("\t2. Modifier un avion (modele, capacite, statut) \n");
-        printf("\t3. Supprimer un avion\n");
+        printf("\t3. Supprimer une avion\n");
         printf("\t4. Afficher la liste des avion \n");
         printf("\t5. Rechercher un avion (par id ou par modele \n");
         printf("\t6. Trier les avion \n");
         printf("\t0. Quitter \n");
+        printf("\t======================================================\n");
         printf("\tSaisir votre choix : ");
         scanf("%d",&choix2);
 
@@ -324,9 +328,10 @@ int main(){
             trier_avion(air);
             break;
             case 0 :
-                printf("Au revoir \n");
+                printf("\tAu revoir \n");
+                break;
             default :
-                printf("choix invalide \n");
+                printf("\tchoix invalide \n");
     }
              } while(choix2 != 0);
 
