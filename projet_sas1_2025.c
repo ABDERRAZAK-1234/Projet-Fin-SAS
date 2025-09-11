@@ -16,7 +16,7 @@ typedef struct{
     int id;
     char modele[50];
     int capacite;
-    char statut[20];
+    int statut;
     Date dateEntree;
 }avion;
 
@@ -44,13 +44,27 @@ return air;
 airopot ajouter_avion(airopot air){
     avion a;
     int choix=1;
+    int statut;
     while(choix==1){
     printf("Saisir le modele de l'avion : ");
     scanf(" %[^\n]", a.modele);
     printf("Saisir la capacite de l'avion : ");
     scanf("%d", &a.capacite);
-    printf("Saisir le statut de l'avion (disponible, en maintenance, en vol) : ");
-    scanf(" %[^\n]", a.statut);
+    printf("Saisir le statut de l'avion (1.disponible , 2.en maintenance , 3.en vol) : ");
+    scanf("%d", &statut);
+    switch(statut){
+        case 1 :
+            a.statut=1;
+            break;
+        case 2 :
+            a.statut=2;
+            break;
+        case 3 :
+            a.statut=3;
+            break;
+        default :
+            printf("choix invalide \n");
+    }
     printf("Saisir la date d'entree de l'avion (jour mois annee) : \n");
     printf("Le jour : ");
     scanf("%d",&a.dateEntree.jour);
@@ -71,18 +85,17 @@ airopot ajouter_avion(airopot air){
 
 
     void afficher_avion( airopot air){
-        printf("La liste des avions de l'airopot %s : \n",air.name);
-        printf("---------AVION--------\n");
+        printf("La liste des avions dans l'airopot %s : \n",air.name);
         for(int i=0;i<air.nbr_avion;i++){
         avion a= air.flotte[i];
         printf("L'avion %d\n",a.id);
         printf("Le modele de l'avion : %s\n",a.modele);
         printf("La capacite de l'avion : %d\n",a.capacite);
-        if (strcmp(a.statut,"disponible")==0){
+        if (a.statut==1){
             printf("Le statut de l'avion : Disponible \n");
-        }else if (strcmp(a.statut,"en maintenance")==0){
+        }else if(a.statut==2){
             printf("Le statut de l'avion : En maintenance \n");
-        }else if (strcmp(a.statut,"en vol")==0){
+        }else if(a.statut==3){
             printf("Le statut de l'avion : En vol \n");
         }
         printf("La date d'entree de l'avion : %d/%d/%d\n",a.dateEntree.jour,a.dateEntree.mois,a.dateEntree.annee);
@@ -103,25 +116,21 @@ airopot ajouter_avion(airopot air){
             printf("2. Modifier la capacite \n");
             printf("3. Modifier le statut \n");
             printf("Pour quiter la modification saisir '0' \n");
-            printf("Pour quiter la modification saisir '0' \n");
             printf("Saisir votre choix : ");
             scanf("%d",&choix);
-            if(choix>0 || choix<4){
+            if(choix>0 && choix<4){
                     switch(choix){
                 case 1 :
                     printf("Saisir le nouveau modele : ");
                     scanf(" %[^\n]", air.flotte[i].modele);
-                    printf("Le modele est modifier avec succes \n");
                     break;
                 case 2 :
                     printf("Saisir la nouvelle capacite : ");
                     scanf("%d", &air.flotte[i].capacite);
-                    printf("La capacite est modifier avec succes \n");
                     break;
                 case 3 :
-                    printf("Saisir le nouveau statut (disponible, en maintenance, en vol) : ");
-                    scanf(" %[^\n]", air.flotte[i].statut);
-                    printf("Le statut est modifier avec succes \n");
+                    printf("Saisir le nouveau statut (1.disponible, 2.en maintenance, 3.en vol) : ");
+                    scanf("%d", &air.flotte[i].statut);
                     break;
                 default :
                     printf("choix invalide \n");
@@ -133,10 +142,27 @@ airopot ajouter_avion(airopot air){
         }
      }
     }
+    return air;
 
 }
 
 
+airopot supprimer_avion(airopot air){
+    int id_search;
+    printf("Saisir l'id de l'avion pour supprimer : ");
+    scanf("%d",&id_search);
+    for(int i=0;i<air.nbr_avion;i++){
+        if(air.flotte[i].id==id_search){
+            for(int j=i;j<air.nbr_avion-1;j++){
+                air.flotte[j]=air.flotte[j+1];
+            }
+            air.nbr_avion--;
+            return air;
+        }
+    }
+    printf("L'avion avec l'id %d n'existe pas \n",id_search);
+    return air;
+}
 
 
 int main(){
@@ -150,12 +176,12 @@ int main(){
     scanf("%d",&choix1);
     if(choix1!=1){
             printf("\tchoix invalide !!\n");
-    }else {
-
+    }else 
+    break;
+    }
     switch (choix1){
     case 1:
         air=ajouter_Airopot();
-        printf("\t---------------Bienvenu---------------\n");
         break;
     }
     do{
@@ -171,16 +197,18 @@ int main(){
     switch (choix2) {
             case 1 :
                 air = ajouter_avion(air);
-                printf("l'avion est ajouter avec succes \n");
+                printf("l'avion est ajouter \n");
 
 
             break;
             case 2 :
                 air = modifier_avion(air);
-                printf("l'avion est modifier avec succes \n");
+                printf("l'avion est modifier \n");
 
             break;
             case 3 :
+                air = supprimer_avion(air);
+                printf("l'avion est supprimer \n");
 
             break;
             case 4 :
@@ -189,10 +217,10 @@ int main(){
             default :
                 printf("choix invalide \n");
     }
-             } while(choix2 != 4);
+             } while(choix2 != 0);
 
-    }
-}
+    
+
 
     return 0;
 }
