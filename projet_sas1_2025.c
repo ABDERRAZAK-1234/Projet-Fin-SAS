@@ -84,7 +84,7 @@ airopot ajouter_avion(airopot air){
 }
 
 
-    void afficher_avion( airopot air){
+void afficher_avion( airopot air){
         printf("La liste des avions dans l'airopot %s : \n",air.name);
         for(int i=0;i<air.nbr_avion;i++){
         avion a= air.flotte[i];
@@ -106,7 +106,7 @@ airopot ajouter_avion(airopot air){
     }
 
 
-    airopot modifier_avion(airopot air){
+airopot modifier_avion(airopot air){
     int id_search, choix;
     printf("Saisir l'id de l'avion a modifier : ");
     scanf("%d",&id_search);
@@ -229,6 +229,43 @@ airopot rechercher_avion(airopot air){
     return air;
 }
 
+void trier_avion(airopot air){
+    int choix,i,j;
+    avion temp;
+    printf("Saisir 1 pour trier pavec capacite et 2 pour trier avec modele alphabetique: ");
+    scanf("%d",&choix);
+    switch(choix){
+        case 1:
+            for(i=0;i<air.nbr_avion-1;i++){
+                for(j=i+1;j<air.nbr_avion;j++){
+                    if(air.flotte[i].capacite > air.flotte[j].capacite){
+                        temp=air.flotte[i];
+                        air.flotte[i]=air.flotte[j];
+                        air.flotte[j]=temp;
+                    }
+                }
+            }
+            printf("La liste des avions triee avec capacite : \n");
+            afficher_avion(air);
+            break;
+        case 2:
+            for(i=0;i<air.nbr_avion-1;i++){
+                for(j=i+1;j<air.nbr_avion;j++){
+                    if(strcmp(air.flotte[i].modele,air.flotte[j].modele) > 0){
+                        temp=air.flotte[i];
+                        air.flotte[i]=air.flotte[j];
+                        air.flotte[j]=temp;
+                    }
+                }
+            }
+            printf("La liste des avions triee avec modele alphabetique : \n");
+            afficher_avion(air);
+            break;
+        default:
+            printf("choix invalide \n");
+    }
+}
+
 int main(){
     airopot air;
 
@@ -255,6 +292,8 @@ int main(){
         printf("\t3. Supprimer un avion\n");
         printf("\t4. Afficher la liste des avion \n");
         printf("\t5. Rechercher un avion (par id ou par modele \n");
+        printf("\t6. Trier les avion \n");
+        printf("\t0. Quitter \n");
         printf("\tSaisir votre choix : ");
         scanf("%d",&choix2);
 
@@ -281,6 +320,11 @@ int main(){
             case 5 :
             air = rechercher_avion(air);
             break;
+            case 6 :
+            trier_avion(air);
+            break;
+            case 0 :
+                printf("Au revoir \n");
             default :
                 printf("choix invalide \n");
     }
